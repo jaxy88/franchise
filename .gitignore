@@ -1,0 +1,75 @@
+HELP.md
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### SECRETOS / VARIABLES DE ENTORNO ###
+# Credenciales locales (MONGODB_URI, usuario y clave de Mongo)
+.env
+.env.*
+!.env.example
+
+### TERRAFORM ###
+# Proveedores descargados por terraform init
+**/.terraform/
+# Estado: contiene la contraseña de la base y la URI de Atlas en texto plano
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+# Variables con valores reales (org id, proyecto, credenciales de Atlas)
+*.tfvars
+*.tfvars.json
+!terraform.tfvars.example
+# Planes guardados y archivos locales
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Nota: .terraform.lock.hcl SÍ se sube (fija las versiones de los proveedores)
+
+### LOGS ###
+*.log
+logs/
+
+### SISTEMA OPERATIVO ###
+.DS_Store
+Thumbs.db
+*.swp
+*~

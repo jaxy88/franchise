@@ -1,0 +1,22 @@
+# ---------- Producción / nube (MongoDB Atlas) ----------
+# MONGODB_URI es obligatoria: no hay valor por defecto para no conectar a una base equivocada.
+# Ejemplo: mongodb+srv://usuario:clave@cluster.xxxxx.mongodb.net/franchises?retryWrites=true&w=majority
+spring:
+  mongodb:
+    uri: ${MONGODB_URI}
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  # Swagger visible también en la nube (útil para la prueba). Ponlo en false si no lo quieres público.
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+
+logging:
+  level:
+    com.franchise.api: INFO

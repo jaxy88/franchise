@@ -1,0 +1,35 @@
+# ---------- Configuración común a todos los entornos ----------
+spring:
+  application:
+    name: franchise-api
+  profiles:
+    # Si no se indica SPRING_PROFILES_ACTIVE, se usa el perfil local
+    default: local
+  data:
+    mongodb:
+      # Crea los índices de las anotaciones (@Indexed(unique = true) en el nombre de la franquicia)
+      auto-index-creation: true
+
+server:
+  port: ${SERVER_PORT:3080}
+  shutdown: graceful
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO

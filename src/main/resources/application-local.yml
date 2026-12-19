@@ -1,0 +1,14 @@
+# ---------- Desarrollo local (MongoDB en Docker: docker compose up -d mongo) ----------
+spring:
+  mongodb:
+    uri: mongodb://admin:Mdf%2470@localhost:27017/franchises?authSource=admin
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.franchise.api: DEBUG
+    org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
