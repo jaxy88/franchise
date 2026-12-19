@@ -1,0 +1,990 @@
+{
+	"info": {
+		"_postman_id": "8dde57e4-e1a8-4f4a-899e-cf64b751d299",
+		"name": "Franchise API",
+		"description": "API reactiva de franquicias, sucursales y productos (Spring Boot WebFlux + MongoDB).\n\nOrden sugerido: ejecuta las carpetas de arriba hacia abajo. Las peticiones de creación guardan los ids (franchiseId, branchId, productId) en las variables de la colección.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1425647"
+	},
+	"item": [
+		{
+			"name": "1. Franquicias",
+			"item": [
+				{
+					"name": "Crear franquicia",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+									"if (pm.response.code < 300) { pm.collectionVariables.set(\"franchiseId\", pm.response.json().id); }",
+									"pm.test(\"Devuelve id y nombre\", () => { const b = pm.response.json(); pm.expect(b.id).to.be.a(\"string\"); pm.expect(b.name).to.eql(\"Burger Planet\"); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Burger Planet\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises"
+							]
+						},
+						"description": "Criterio 2: agrega una nueva franquicia. Guarda el id en {{franchiseId}}."
+					},
+					"response": []
+				},
+				{
+					"name": "Listar franquicias",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar franquicia por id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}"
+							]
+						},
+						"description": "Devuelve la franquicia con sus sucursales y productos."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar nombre de franquicia",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Burger Planet Colombia\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/name",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"name"
+							]
+						},
+						"description": "Punto extra: actualizar el nombre de una franquicia."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Sucursales",
+			"item": [
+				{
+					"name": "Agregar sucursal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+									"if (pm.response.code < 300) { pm.collectionVariables.set(\"branchId\", pm.response.json().id); }"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sucursal Centro\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches"
+							]
+						},
+						"description": "Criterio 3: agrega una sucursal a la franquicia. Guarda el id en {{branchId}}."
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar segunda sucursal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+									"if (pm.response.code < 300) { pm.collectionVariables.set(\"branchId2\", pm.response.json().id); }"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sucursal Norte\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches"
+							]
+						},
+						"description": "Segunda sucursal, para probar el producto con más stock por sucursal."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar nombre de sucursal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sucursal Centro Histórico\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/name",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"name"
+							]
+						},
+						"description": "Punto extra: actualizar el nombre de una sucursal."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Productos",
+			"item": [
+				{
+					"name": "Agregar producto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+									"if (pm.response.code < 300) { pm.collectionVariables.set(\"productId\", pm.response.json().id); }"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Hamburguesa doble\",\n  \"stock\": 25\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products"
+							]
+						},
+						"description": "Criterio 4: agrega un producto a la sucursal. Guarda el id en {{productId}}."
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar segundo producto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));",
+									"if (pm.response.code < 300) { pm.collectionVariables.set(\"productId2\", pm.response.json().id); }"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Papas grandes\",\n  \"stock\": 60\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar producto en la sucursal 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 201\", () => pm.response.to.have.status(201));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Malteada\",\n  \"stock\": 40\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId2}}/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId2}}",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modificar stock",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Stock actualizado\", () => pm.expect(pm.response.json().stock).to.eql(80));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stock\": 80\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products/{{productId}}/stock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products",
+								"{{productId}}",
+								"stock"
+							]
+						},
+						"description": "Criterio 6: modifica el stock de un producto."
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar nombre de producto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Hamburguesa triple\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products/{{productId}}/name",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products",
+								"{{productId}}",
+								"name"
+							]
+						},
+						"description": "Punto extra: actualizar el nombre de un producto."
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar producto",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 204\", () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products/{{productId2}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products",
+								"{{productId2}}"
+							]
+						},
+						"description": "Criterio 5: elimina un producto de la sucursal (borra «Papas grandes»)."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Reportes",
+			"item": [
+				{
+					"name": "Producto con más stock por sucursal",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 200\", () => pm.response.to.have.status(200));",
+									"pm.test(\"Un producto por sucursal con su sucursal\", () => { const list = pm.response.json(); pm.expect(list).to.be.an(\"array\"); list.forEach(p => { pm.expect(p).to.have.all.keys(\"branchId\",\"branchName\",\"productId\",\"productName\",\"stock\"); }); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/top-stock-products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"top-stock-products"
+							]
+						},
+						"description": "Criterio 7: por cada sucursal de la franquicia, el producto con más stock, indicando a qué sucursal pertenece."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Errores esperados",
+			"item": [
+				{
+					"name": "400 - Franquicia sin nombre",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 400\", () => pm.response.to.have.status(400));",
+									"pm.test(\"Trae detalle por campo\", () => pm.expect(pm.response.json().details).to.be.an(\"array\").that.is.not.empty);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 - Stock negativo",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 400\", () => pm.response.to.have.status(400));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Producto inválido\",\n  \"stock\": -5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/{{branchId}}/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"{{branchId}}",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 - JSON mal formado",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 400\", () => pm.response.to.have.status(400));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"name\": \"sin cerrar\" ",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 - Franquicia inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/000000000000000000000000",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"000000000000000000000000"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 - Sucursal inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 404\", () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"X\",\n  \"stock\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches/no-existe/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches",
+								"no-existe",
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "409 - Franquicia duplicada",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 409\", () => pm.response.to.have.status(409));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Burger Planet Colombia\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises"
+							]
+						},
+						"description": "Usa el nombre que quedó tras el renombre."
+					},
+					"response": []
+				},
+				{
+					"name": "409 - Sucursal duplicada",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test(\"Estado 409\", () => pm.response.to.have.status(409));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sucursal Norte\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/franchises/{{franchiseId}}/branches",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"franchises",
+								"{{franchiseId}}",
+								"branches"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "franchiseId",
+			"value": ""
+		},
+		{
+			"key": "branchId",
+			"value": ""
+		},
+		{
+			"key": "branchId2",
+			"value": ""
+		},
+		{
+			"key": "productId",
+			"value": ""
+		},
+		{
+			"key": "productId2",
+			"value": ""
+		}
+	]
+}
