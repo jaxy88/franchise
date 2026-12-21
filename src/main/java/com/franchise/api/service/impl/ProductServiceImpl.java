@@ -27,7 +27,6 @@ import static com.franchise.api.service.support.FranchiseRules.*;
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
-    /** Mayor stock; si empatan, gana el nombre alfabéticamente menor (resultado estable) */
     private static final Comparator<Product> BY_STOCK =
             Comparator.comparing((Product p) -> Objects.requireNonNullElse(p.getStock(), 0))
                     .thenComparing(Product::getName, Comparator.reverseOrder());
@@ -88,7 +87,6 @@ public class ProductServiceImpl implements ProductService {
     public Flux<TopStockProductResponse> findTopStockProducts(String franchiseId) {
         return updater.findOrFail(franchiseId)
                 .flatMapMany(franchise -> Flux.fromIterable(branches(franchise)))
-                // Sucursales sin productos no aparecen en el listado
                 .concatMap(branch -> Mono.justOrEmpty(products(branch).stream().max(BY_STOCK))
                         .map(top -> FranchiseMapper.toTopStock(branch, top)));
     }

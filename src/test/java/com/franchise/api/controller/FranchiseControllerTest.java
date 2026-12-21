@@ -25,7 +25,7 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-/** Prueba el controlador + validaciones Jakarta + GlobalExceptionHandler (sin Mongo) */
+
 @WebFluxTest(controllers = FranchiseController.class)
 class FranchiseControllerTest {
 

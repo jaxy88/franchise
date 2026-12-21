@@ -26,7 +26,7 @@ locals {
   image    = "${local.registry}/${var.service_name}:${var.image_tag}"
 }
 
-# Cadena de conexión de Atlas en Secret Manager
+
 resource "google_secret_manager_secret" "mongodb_uri" {
   secret_id = "${var.service_name}-mongodb-uri"
 

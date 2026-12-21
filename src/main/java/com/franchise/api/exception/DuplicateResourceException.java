@@ -1,7 +1,6 @@
 package com.franchise.api.exception;
 
 
-/** 409: ya existe un recurso con ese nombre (franquicia, sucursal o producto) */
 public class DuplicateResourceException extends RuntimeException {
 
     public DuplicateResourceException(String message) {

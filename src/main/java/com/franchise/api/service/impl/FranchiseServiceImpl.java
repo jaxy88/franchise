@@ -29,8 +29,8 @@ public class FranchiseServiceImpl implements FranchiseService {
                 .flatMap(exists -> exists
                         ? Mono.<Franchise>error(DuplicateResourceException.franchise(name))
                         : repository.save(FranchiseMapper.toFranchise(request)))
-                // Dos creaciones simultáneas: la segunda la frena el índice único
-                .onErrorMap(DuplicateKeyException.class, e -> DuplicateResourceException.franchise(name))
+                .onErrorMap(DuplicateKeyException.class, e ->
+                        DuplicateResourceException.franchise(name))
                 .map(FranchiseMapper::toResponse);
     }
 

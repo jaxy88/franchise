@@ -7,7 +7,7 @@ import com.franchise.api.model.Branch;
 import com.franchise.api.model.Franchise;
 import com.franchise.api.model.Product;
 
-/** Datos de prueba con listas mutables (los servicios agregan y quitan elementos) */
+
 public final class TestData {
 
     public static final String FRANCHISE_ID = "f-1";

@@ -13,10 +13,6 @@ import reactor.core.publisher.Mono;
 import reactor.util.retry.Retry;
 import com.franchise.api.repository.FranchiseRepository;
 
-/**
- * Patrón «leer → modificar → guardar» sobre una franquicia.
- * Si otra petición la modificó al mismo tiempo (@Version), vuelve a leerla y reintenta.
- */
 @Component
 @RequiredArgsConstructor
 public class FranchiseUpdater {
@@ -26,11 +22,6 @@ public class FranchiseUpdater {
 
     private final FranchiseRepository repository;
 
-    /**
-     * Aplica {@code change} y guarda. Devuelve lo que retorne {@code change}
-     * (la sucursal o el producto creado/modificado).
-     * Si {@code change} lanza una excepción (404, 409), no se guarda nada.
-     */
     public <T> Mono<T> modify(String franchiseId, Function<Franchise, T> change) {
         return Mono.defer(() -> findOrFail(franchiseId)
                         .flatMap(franchise -> {
@@ -40,7 +31,6 @@ public class FranchiseUpdater {
                 .retryWhen(retryOnConflict());
     }
 
-    /** Aplica {@code change} y devuelve la franquicia ya guardada (versión y fechas actualizadas) */
     public Mono<Franchise> update(String franchiseId, Consumer<Franchise> change) {
         return Mono.defer(() -> findOrFail(franchiseId)
                         .flatMap(franchise -> {

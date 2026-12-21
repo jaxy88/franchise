@@ -46,7 +46,7 @@ class ProductServiceImplTest {
         when(repository.save(any(Franchise.class))).thenAnswer(inv -> Mono.just(inv.getArgument(0)));
     }
 
-    /** Franquicia con una sucursal "b-1" y dos productos */
+
     private Franchise sampleFranchise() {
         return franchise(FRANCHISE_ID, "Burger",
                 branch("b-1", "Centro", product("p-1", "Hamburguesa", 25), product("p-2", "Papas", 60)));

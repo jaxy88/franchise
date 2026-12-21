@@ -5,7 +5,7 @@
 cp .env.example .env          # ajusta MONGO_ROOT_USER y MONGO_ROOT_PASSWORD
 docker compose up -d --build
 ```
-- API: http://localhost:8080 · Swagger: http://localhost:8080/swagger-ui.html
+- API: http://localhost:3080 · Swagger: http://localhost:3080/swagger-ui.html
 - Mongo del contenedor: `localhost:27018`
 - Detener: `docker compose down` (agrega `-v` para borrar los datos)
 

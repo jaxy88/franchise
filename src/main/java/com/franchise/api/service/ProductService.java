@@ -19,6 +19,5 @@ public interface ProductService {
 
     Mono<ProductResponse> updateName(String franchiseId, String branchId, String productId, UpdateNameRequest request);
 
-    /** Por cada sucursal de la franquicia, el producto con más stock */
     Flux<TopStockProductResponse> findTopStockProducts(String franchiseId);
 }
